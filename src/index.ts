@@ -19,7 +19,7 @@ async function pingUrl(url: string): Promise<void> {
 }
 
 export default {
-  async scheduled(_event: ScheduledEvent, _env: Env, ctx: ExecutionContext): Promise<void> {
+  async scheduled(_controller: ScheduledController, _env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(Promise.all(URLS_TO_PING.map(pingUrl)));
   },
 } satisfies ExportedHandler<Env>;
